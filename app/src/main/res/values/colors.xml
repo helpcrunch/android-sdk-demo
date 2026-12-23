@@ -70,6 +70,7 @@
     <color name="colorEnd">#5dceb1</color>
     <color name="colorToolbar">#FF9BDADA</color>
 
+    <color name="colorError">#E63F24</color>
     <color name="colorBlue">#4c82f8</color>
     <color name="colorDarkBlue">#365bac</color>
     <color name="colorDarkBlueDisabled">#576687</color>

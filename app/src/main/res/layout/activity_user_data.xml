@@ -20,7 +20,7 @@
         android:layout_width="match_parent"
         android:layout_height="0dp"
         android:layout_weight="1"
-        android:padding="@dimen/hc_spacing_medium">
+        android:padding="@dimen/spacing_medium">
 
         <LinearLayout
             android:id="@+id/registration_form"
@@ -43,7 +43,7 @@
             <com.google.android.material.textfield.TextInputLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="@dimen/hckb_category_items_margin"
+                android:layout_marginTop="@dimen/spacing_small"
                 android:hint="@string/app_demo_email">
 
                 <com.google.android.material.textfield.TextInputEditText
@@ -57,7 +57,7 @@
             <com.google.android.material.textfield.TextInputLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="@dimen/hckb_category_items_margin"
+                android:layout_marginTop="@dimen/spacing_small"
                 android:hint="@string/app_demo_phone">
 
                 <com.google.android.material.textfield.TextInputEditText
@@ -71,7 +71,7 @@
             <com.google.android.material.textfield.TextInputLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="@dimen/hckb_category_items_margin"
+                android:layout_marginTop="@dimen/spacing_small"
                 android:hint="@string/app_demo_user_id">
 
                 <com.google.android.material.textfield.TextInputEditText
@@ -86,7 +86,7 @@
             <com.google.android.material.textfield.TextInputLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="@dimen/hckb_category_items_margin"
+                android:layout_marginTop="@dimen/spacing_small"
                 android:hint="@string/app_demo_company">
 
                 <com.google.android.material.textfield.TextInputEditText
@@ -102,17 +102,17 @@
     </ScrollView>
 
     <com.google.android.material.checkbox.MaterialCheckBox
-        android:id="@+id/logout_if_necessary"
+        android:id="@+id/sign_in"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_marginTop="16dp"
-        android:text="Logout if necessary"
-        android:layout_marginHorizontal="@dimen/hc_spacing_medium" />
+        android:text="Sign in as this user (userAuth)"
+        android:layout_marginHorizontal="@dimen/spacing_medium" />
 
     <FrameLayout
         android:id="@+id/saveUserDataButton"
         style="@style/Button"
-        android:layout_margin="@dimen/hc_spacing_medium">
+        android:layout_margin="@dimen/spacing_medium">
 
         <androidx.appcompat.widget.AppCompatTextView
             style="@style/Text.InButton"
@@ -120,7 +120,7 @@
             android:layout_height="wrap_content"
             android:text="Save" />
 
-        <com.helpcrunch.library.utils.views.icon_progress.HcIconProgress
+        <com.helpcrunch.demo.views.IconProgressView
             android:id="@+id/saveUserDataButtonIcon"
             style="@style/HcProgressBar.White"
             android:layout_width="25dp"
@@ -133,8 +133,8 @@
     <FrameLayout
         android:id="@+id/logoutButton"
         style="@style/Button.Logout"
-        android:layout_marginHorizontal="@dimen/hc_spacing_medium"
-        android:layout_marginBottom="@dimen/hc_spacing_medium">
+        android:layout_marginHorizontal="@dimen/spacing_medium"
+        android:layout_marginBottom="@dimen/spacing_medium">
 
         <androidx.appcompat.widget.AppCompatTextView
             style="@style/Text.InButton"
@@ -142,7 +142,7 @@
             android:layout_height="wrap_content"
             android:text="Logout" />
 
-        <com.helpcrunch.library.utils.views.icon_progress.HcIconProgress
+        <com.helpcrunch.demo.views.IconProgressView
             android:id="@+id/logoutButtonIcon"
             style="@style/HcProgressBar.White"
             android:layout_width="25dp"

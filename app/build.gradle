@@ -1,9 +1,12 @@
 import org.jetbrains.kotlin.gradle.dsl.JvmTarget
 
 apply plugin: "com.android.application"
-apply plugin: "com.android.application"
 apply plugin: "kotlin-android"
-apply plugin: "com.google.gms.google-services"
+
+// Push notifications need google-services.json of your Firebase project. The demo works without it too
+if (file("google-services.json").exists()) {
+    apply plugin: "com.google.gms.google-services"
+}
 
 
 android {
@@ -13,8 +16,8 @@ android {
         applicationId "com.helpcrunch.demo"
         minSdkVersion 24
         targetSdkVersion 37
-        versionCode 3
-        versionName "3.4.9"
+        versionCode 4
+        versionName "4.0.0"
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
         multiDexEnabled true
         vectorDrawables.useSupportLibrary = true
@@ -60,12 +63,6 @@ dependencies {
     implementation "com.google.firebase:firebase-messaging"
 
 
-    // Widgets
-    implementation("io.coil-kt.coil3:coil:3.6.3")
-    implementation "com.github.TalbotGooday:AvatarView:0.1.4"
-
     // HelpCrunch
-    implementation("com.helpcrunch:chat-sdk:3.5.1")
-    // or a snapshot
-    // implementation("com.helpcrunch:chat-sdk:3.5.0+287-SNAPSHOT")
+    implementation("com.helpcrunch:chat-sdk:4.0.0")
 }

@@ -7,10 +7,19 @@ class App : MultiDexApplication() {
     override fun onCreate() {
         super.onCreate()
 
+        // Pass the user who is signed in to your app here on every launch. Without one getUser() is null,
+        // but the chat keeps the session of the previous user until you call HelpCrunch.logout()
         HelpCrunch.initialize(
-            organization = "",
-            appId = 0,
-            secret = ""
-        );
+            organization = ORGANIZATION,
+            appId = APP_ID
+        )
+    }
+
+    private companion object {
+        /** The subdomain of your-organization.helpcrunch.com */
+        const val ORGANIZATION = ""
+
+        /** The UUID of your Android channel: HelpCrunch settings → Channels → Mobile SDK */
+        const val APP_ID = ""
     }
 }

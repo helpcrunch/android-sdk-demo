@@ -12,14 +12,14 @@
         android:layout_width="match_parent"
         android:layout_height="40dp"
         android:layout_marginTop="30dp"
-        app:srcCompat="@drawable/hc_branding_light" />
+        app:srcCompat="@drawable/helpcrunch_logo" />
 
     <androidx.appcompat.widget.AppCompatTextView
         android:id="@+id/version"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_gravity="center_horizontal"
-        android:layout_marginVertical="@dimen/hc_spacing_large"
+        android:layout_marginVertical="@dimen/spacing_medium"
         android:textSize="12sp"
         tools:text="0.0.0.00" />
 
@@ -37,8 +37,8 @@
                 android:id="@+id/chat_id_container"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginHorizontal="@dimen/hc_spacing_large"
-                android:layout_marginTop="@dimen/hc_spacing_large">
+                android:layout_marginHorizontal="@dimen/spacing_medium"
+                android:layout_marginTop="@dimen/spacing_medium">
 
                 <LinearLayout
                     android:layout_width="match_parent"
@@ -46,7 +46,7 @@
                     android:layout_marginStart="5dp"
                     android:background="?selectableItemBackground"
                     android:orientation="horizontal"
-                    android:padding="@dimen/hc_spacing_large">
+                    android:padding="@dimen/spacing_medium">
 
                     <androidx.appcompat.widget.AppCompatTextView
                         android:layout_width="wrap_content"
@@ -68,8 +68,8 @@
             <com.google.android.material.card.MaterialCardView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginHorizontal="@dimen/hc_spacing_large"
-                android:layout_marginTop="@dimen/hc_spacing_large">
+                android:layout_marginHorizontal="@dimen/spacing_medium"
+                android:layout_marginTop="@dimen/spacing_medium">
 
                 <LinearLayout
                     android:layout_width="match_parent"
@@ -79,56 +79,50 @@
                     <androidx.appcompat.widget.AppCompatTextView
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:layout_marginHorizontal="@dimen/hc_spacing_large"
-                        android:layout_marginTop="@dimen/hc_spacing_large"
+                        android:layout_marginHorizontal="@dimen/spacing_medium"
+                        android:layout_marginTop="@dimen/spacing_medium"
                         android:layout_marginBottom="8dp"
                         android:layout_weight="1"
-                        android:text="Theme:"
+                        android:text="Widget color:"
                         android:textColor="@color/md_theme_light_scrim"
                         android:textSize="18sp"
                         android:textStyle="bold" />
 
                     <com.google.android.material.chip.ChipGroup
-                        android:id="@+id/theme_group"
+                        android:id="@+id/color_group"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:layout_marginHorizontal="@dimen/hc_spacing_large"
-                        android:layout_marginBottom="@dimen/hc_spacing_xmedium"
+                        android:layout_marginHorizontal="@dimen/spacing_medium"
+                        android:layout_marginBottom="@dimen/spacing_small"
                         app:chipSpacingHorizontal="8dp"
                         app:chipSpacingVertical="-8dp"
                         app:selectionRequired="true"
                         app:singleSelection="true">
 
                         <com.google.android.material.chip.Chip
-                            android:id="@+id/light"
+                            android:id="@+id/default_color"
                             style="@style/Widget.Material3.Chip.Filter"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:checked="true"
-                            android:text="Light" />
+                            android:text="Server Settings" />
 
                         <com.google.android.material.chip.Chip
-                            android:id="@+id/dark"
+                            android:id="@+id/random_color"
                             style="@style/Widget.Material3.Chip.Filter"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:text="Dark" />
-
-                        <com.google.android.material.chip.Chip
-                            android:id="@+id/custom"
-                            style="@style/Widget.Material3.Chip.Filter"
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:text="Custom" />
-
-                        <com.google.android.material.chip.Chip
-                            android:id="@+id/random_hex"
-                            style="@style/Widget.Material3.Chip.Filter"
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:text="Random Main Color" />
+                            android:text="Random Color" />
 
                     </com.google.android.material.chip.ChipGroup>
+
+                    <androidx.appcompat.widget.AppCompatTextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginHorizontal="@dimen/spacing_medium"
+                        android:layout_marginBottom="@dimen/spacing_medium"
+                        android:text="Applied when the chat opens. To return to the server settings, restart the app"
+                        android:textSize="12sp" />
 
                 </LinearLayout>
             </com.google.android.material.card.MaterialCardView>
@@ -136,8 +130,8 @@
             <com.google.android.material.card.MaterialCardView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginHorizontal="@dimen/hc_spacing_large"
-                android:layout_marginTop="@dimen/hc_spacing_large">
+                android:layout_marginHorizontal="@dimen/spacing_medium"
+                android:layout_marginTop="@dimen/spacing_medium">
 
                 <LinearLayout
                     android:layout_width="match_parent"
@@ -147,8 +141,8 @@
                     <androidx.appcompat.widget.AppCompatTextView
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:layout_marginHorizontal="@dimen/hc_spacing_large"
-                        android:layout_marginTop="@dimen/hc_spacing_large"
+                        android:layout_marginHorizontal="@dimen/spacing_medium"
+                        android:layout_marginTop="@dimen/spacing_medium"
                         android:layout_weight="1"
                         android:text="Override show chat options:"
                         android:textColor="@color/md_theme_light_scrim"
@@ -159,8 +153,8 @@
                         android:id="@+id/chat_state_group"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:layout_marginHorizontal="@dimen/hc_spacing_large"
-                        android:layout_marginBottom="@dimen/hc_spacing_xmedium"
+                        android:layout_marginHorizontal="@dimen/spacing_medium"
+                        android:layout_marginBottom="@dimen/spacing_small"
                         app:chipSpacingHorizontal="8dp"
                         app:chipSpacingVertical="-8dp"
                         app:selectionRequired="true"
@@ -204,14 +198,22 @@
 
                     </com.google.android.material.chip.ChipGroup>
 
+                    <androidx.appcompat.widget.AppCompatTextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginHorizontal="@dimen/spacing_medium"
+                        android:layout_marginBottom="@dimen/spacing_medium"
+                        android:text="Applied when the chat opens. To return to the server settings, restart the app"
+                        android:textSize="12sp" />
+
                 </LinearLayout>
             </com.google.android.material.card.MaterialCardView>
 
             <com.google.android.material.card.MaterialCardView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginHorizontal="@dimen/hc_spacing_large"
-                android:layout_marginTop="@dimen/hc_spacing_large">
+                android:layout_marginHorizontal="@dimen/spacing_medium"
+                android:layout_marginTop="@dimen/spacing_medium">
 
                 <LinearLayout
                     android:layout_width="match_parent"
@@ -221,8 +223,8 @@
                     <androidx.appcompat.widget.AppCompatTextView
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:layout_marginHorizontal="@dimen/hc_spacing_large"
-                        android:layout_marginTop="@dimen/hc_spacing_large"
+                        android:layout_marginHorizontal="@dimen/spacing_medium"
+                        android:layout_marginTop="@dimen/spacing_medium"
                         android:text="Knowledge Base settings:"
                         android:textColor="@color/md_theme_light_scrim"
                         android:textSize="18sp"
@@ -231,54 +233,58 @@
                     <androidx.appcompat.widget.AppCompatTextView
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:layout_marginHorizontal="@dimen/hc_spacing_large"
-                        android:layout_marginTop="@dimen/hc_spacing_large"
-                        android:text="Paste the URL of the article you want to open after the chat launch. The article must be public"
+                        android:layout_marginHorizontal="@dimen/spacing_medium"
+                        android:layout_marginTop="@dimen/spacing_medium"
+                        android:text="Enter the ID of the article you want to open. The article must be public"
                         android:textColor="@color/md_theme_light_scrim"
                         android:textSize="14sp" />
 
                     <com.google.android.material.textfield.TextInputLayout
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:layout_marginHorizontal="@dimen/hc_spacing_large"
-                        android:layout_marginTop="@dimen/hc_spacing_xmedium"
-                        android:hint="Article URL:"
+                        android:layout_marginHorizontal="@dimen/spacing_medium"
+                        android:layout_marginTop="@dimen/spacing_small"
+                        android:hint="Article ID:"
                         app:endIconMode="clear_text">
 
                         <com.google.android.material.textfield.TextInputEditText
-                            android:id="@+id/urlEditText"
+                            android:id="@+id/articleIdEditText"
                             android:layout_width="match_parent"
-                            android:layout_height="wrap_content" />
+                            android:layout_height="wrap_content"
+                            android:inputType="number"
+                            android:maxLines="1" />
 
                     </com.google.android.material.textfield.TextInputLayout>
 
-                    <com.google.android.material.checkbox.MaterialCheckBox
-                        android:id="@+id/forceApplyLocaleFromUrl"
+                    <com.google.android.material.textfield.TextInputLayout
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:layout_marginHorizontal="@dimen/hc_spacing_large"
-                        android:layout_marginTop="@dimen/hc_spacing_xmedium"
-                        android:text="Force apply locale from URL" />
+                        android:layout_marginHorizontal="@dimen/spacing_medium"
+                        android:layout_marginTop="@dimen/spacing_small"
+                        android:hint="Language (optional, e.g. en):"
+                        app:endIconMode="clear_text">
 
-                    <com.google.android.material.checkbox.MaterialCheckBox
-                        android:id="@+id/enable_preview_translation"
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:layout_marginHorizontal="@dimen/hc_spacing_large"
-                        android:text="Enable/disable KB preview translation" />
+                        <com.google.android.material.textfield.TextInputEditText
+                            android:id="@+id/articleLangEditText"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:inputType="textNoSuggestions"
+                            android:maxLines="1" />
+
+                    </com.google.android.material.textfield.TextInputLayout>
 
                     <View
                         android:layout_width="match_parent"
                         android:layout_height="1dp"
-                        android:layout_marginVertical="@dimen/hc_spacing_large"
+                        android:layout_marginVertical="@dimen/spacing_medium"
                         android:layout_weight="1"
                         android:background="?android:attr/listDivider" />
 
                     <FrameLayout
                         android:id="@+id/open_kb_article"
                         style="@style/Button"
-                        android:layout_marginHorizontal="@dimen/hc_spacing_large"
-                        android:layout_marginBottom="@dimen/hc_spacing_large">
+                        android:layout_marginHorizontal="@dimen/spacing_medium"
+                        android:layout_marginBottom="@dimen/spacing_medium">
 
                         <androidx.appcompat.widget.AppCompatTextView
                             style="@style/Text.InButton"
@@ -294,7 +300,7 @@
                             android:layout_height="24dp"
                             android:layout_gravity="center_vertical|end"
                             android:layout_marginEnd="15dp"
-                            android:tint="@color/hc_color_white"
+                            android:tint="@android:color/white"
                             app:srcCompat="@drawable/ic_book" />
                     </FrameLayout>
                 </LinearLayout>
@@ -303,7 +309,7 @@
             <com.google.android.material.card.MaterialCardView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_margin="@dimen/hc_spacing_large">
+                android:layout_margin="@dimen/spacing_medium">
 
                 <LinearLayout
                     android:layout_width="match_parent"
@@ -317,19 +323,25 @@
                         android:background="?selectableItemBackground"
                         android:gravity="center_vertical"
                         android:orientation="horizontal"
-                        android:paddingHorizontal="@dimen/hc_spacing_large"
+                        android:paddingHorizontal="@dimen/spacing_medium"
                         android:paddingVertical="16dp">
 
-                        <com.goodayapps.widget.AvatarView
+                        <androidx.appcompat.widget.AppCompatTextView
                             android:id="@+id/user_avatar"
                             android:layout_width="36dp"
-                            android:layout_height="36dp" />
+                            android:layout_height="36dp"
+                            android:background="@drawable/bg_avatar"
+                            android:gravity="center"
+                            android:textColor="@android:color/white"
+                            android:textSize="14sp"
+                            android:textStyle="bold"
+                            tools:text="AG" />
 
                         <androidx.appcompat.widget.AppCompatTextView
                             android:id="@+id/user_name"
                             android:layout_width="0dp"
                             android:layout_height="wrap_content"
-                            android:layout_marginStart="@dimen/hc_spacing_large"
+                            android:layout_marginStart="@dimen/spacing_medium"
                             android:layout_weight="1"
                             android:text="SDK status"
                             android:textColor="@color/md_theme_light_scrim"
@@ -341,7 +353,7 @@
                     <FrameLayout
                         android:id="@+id/chatButton"
                         style="@style/Button"
-                        android:layout_marginHorizontal="@dimen/hc_spacing_large">
+                        android:layout_marginHorizontal="@dimen/spacing_medium">
 
                         <androidx.appcompat.widget.AppCompatTextView
                             style="@style/Text.InButton"
@@ -383,7 +395,7 @@
                     <FrameLayout
                         android:id="@+id/sendMessageButton"
                         style="@style/Button"
-                        android:layout_marginHorizontal="@dimen/hc_spacing_large"
+                        android:layout_marginHorizontal="@dimen/spacing_medium"
                         android:layout_weight="1">
 
                         <androidx.appcompat.widget.AppCompatTextView
@@ -397,21 +409,21 @@
                             android:layout_height="24dp"
                             android:layout_gravity="center_vertical|end"
                             android:layout_marginEnd="15dp"
-                            app:srcCompat="@drawable/ic_hc_send" />
+                            app:srcCompat="@drawable/ic_send" />
                     </FrameLayout>
 
                     <View
                         android:layout_width="match_parent"
                         android:layout_height="1dp"
-                        android:layout_marginVertical="@dimen/hc_spacing_large"
+                        android:layout_marginVertical="@dimen/spacing_medium"
                         android:layout_weight="1"
                         android:background="?android:attr/listDivider" />
 
                     <FrameLayout
                         android:id="@+id/logoutButton"
                         style="@style/Button.Logout"
-                        android:layout_marginHorizontal="@dimen/hc_spacing_large"
-                        android:layout_marginBottom="@dimen/hc_spacing_large">
+                        android:layout_marginHorizontal="@dimen/spacing_medium"
+                        android:layout_marginBottom="@dimen/spacing_medium">
 
                         <androidx.appcompat.widget.AppCompatTextView
                             style="@style/Text.InButton"
@@ -419,7 +431,7 @@
                             android:layout_height="wrap_content"
                             android:text="Logout" />
 
-                        <com.helpcrunch.library.utils.views.icon_progress.HcIconProgress
+                        <com.helpcrunch.demo.views.IconProgressView
                             android:id="@+id/logoutButtonIcon"
                             style="@style/HcProgressBar.White"
                             android:layout_width="25dp"
@@ -436,7 +448,7 @@
             <Space
                 android:id="@+id/bottom_spacing"
                 android:layout_width="match_parent"
-                android:layout_height="@dimen/hc_spacing_medium" />
+                android:layout_height="@dimen/spacing_medium" />
         </LinearLayout>
 
     </ScrollView>

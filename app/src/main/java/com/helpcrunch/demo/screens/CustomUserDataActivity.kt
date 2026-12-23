@@ -15,6 +15,7 @@ import androidx.core.view.WindowInsetsCompat
 import com.helpcrunch.demo.R
 import com.helpcrunch.demo.databinding.ActivityCustomUserDataBinding
 import com.helpcrunch.library.core.Callback
+import com.helpcrunch.library.core.HCError
 import com.helpcrunch.library.core.HelpCrunch.getUser
 import com.helpcrunch.library.core.HelpCrunch.updateUser
 import com.helpcrunch.library.core.models.user.HCUser
@@ -102,10 +103,10 @@ class CustomUserDataActivity : AppCompatActivity() {
                 binding.saveUserDataButton.isEnabled = true
             }
 
-            override fun onError(message: String) {
+            override fun onError(error: HCError) {
                 Toast.makeText(
                     this@CustomUserDataActivity,
-                    getString(R.string.something_wrong),
+                    error.toString(),
                     Toast.LENGTH_SHORT
                 ).show()
 

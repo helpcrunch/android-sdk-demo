@@ -31,8 +31,8 @@
     <FrameLayout
         android:id="@+id/addNewItem"
         style="@style/Button"
-        android:layout_marginHorizontal="@dimen/hc_spacing_medium"
-        android:layout_marginTop="@dimen/hc_default_text_space">
+        android:layout_marginHorizontal="@dimen/spacing_medium"
+        android:layout_marginTop="@dimen/spacing_small">
 
         <androidx.appcompat.widget.AppCompatTextView
             style="@style/Text.InButton"
@@ -40,7 +40,7 @@
             android:layout_height="wrap_content"
             android:text="Add item" />
 
-        <com.helpcrunch.library.utils.views.icon_progress.HcIconProgress
+        <com.helpcrunch.demo.views.IconProgressView
             android:id="@+id/addNewItemIcon"
             style="@style/HcProgressBar.White"
             android:layout_width="25dp"
@@ -62,8 +62,8 @@
     <FrameLayout
         android:id="@+id/saveUserDataButton"
         style="@style/Button"
-        android:layout_marginHorizontal="@dimen/hc_spacing_medium"
-        android:layout_marginTop="@dimen/hc_default_text_space">
+        android:layout_marginHorizontal="@dimen/spacing_medium"
+        android:layout_marginTop="@dimen/spacing_small">
 
         <androidx.appcompat.widget.AppCompatTextView
             style="@style/Text.InButton"
@@ -71,7 +71,7 @@
             android:layout_height="wrap_content"
             android:text="Save" />
 
-        <com.helpcrunch.library.utils.views.icon_progress.HcIconProgress
+        <com.helpcrunch.demo.views.IconProgressView
             android:id="@+id/saveUserDataButtonIcon"
             style="@style/HcProgressBar.White"
             android:layout_width="25dp"
