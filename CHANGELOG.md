@@ -1,5 +1,5 @@
 # Changelog
-## v4.0.0 (unreleased)
+## v4.0.0 (23/12/2026)
 
 The chat is now the HelpCrunch web widget shown in a WebView, so it looks and works as on your site.
 Methods, events and error codes have the names of the web widget's
