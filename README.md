@@ -25,164 +25,217 @@ The changelog is available [here](CHANGELOG.md)
 - [Demo Installation](#demo-installation)
 - [Firebase Setup](#firebase-setup-for-push-notifications)
 - [Simple Flow](#simple-flow)
+- [Migration from 3.x](#migration-from-3x)
 - [Troubleshooting](#troubleshooting)
 - [R8 / Proguard](#r8--proguard)
 - [Documentation](#documentation)
 - [License](#license)
 
+## Requirements
+
+- Android 7.0 (API 24) or newer
+- `compileSdk` 36 or newer
+- Android Gradle Plugin 8.9.1 or newer
+- Kotlin 2.3 or newer, if your app is written in Kotlin
+- `firebase-messaging` 25.0.0 or newer: the SDK brings it. If your app uses an older Firebase BoM,
+  update the BoM to a version that includes it
+- Java 11 bytecode
+- An up-to-date Android System WebView on the device: the chat is a web widget shown in a WebView
+
 ## Gradle
 
-Add it in your root build.gradle at the end of repositories:
+The SDK is published to Maven Central. Make sure both repositories are in your
+`settings.gradle`:
 
 ```gradle
-allprojects {
+dependencyResolutionManagement {
     repositories {
-        //...
+        google()
         mavenCentral()
-        maven { url 'https://jitpack.io' }
-        // For snapshot versions (optional)
-        maven {
-            name = "Central Portal Snapshots"
-            url = "https://central.sonatype.com/repository/maven-snapshots/"
-        }
     }
 }
 ```
 
-Add the dependency
+Add the dependency to your app's `build.gradle`:
 
 ```gradle
-implementation 'com.helpcrunch:chat-sdk:3.x.x'
+implementation 'com.helpcrunch:chat-sdk:4.0.0'
 ```
 
-This library uses Java 11 bytecode, so you will need to enable it in your project as well:
+If your app does not target Java 11 or newer yet, enable it:
 
 ```gradle
 android {
     //...
-    // For Java projects
     compileOptions {
         sourceCompatibility JavaVersion.VERSION_11
         targetCompatibility JavaVersion.VERSION_11
     }
-    // For Kotlin projects
-    kotlin {
-        compilerOptions {
-            jvmTarget = JvmTarget.JVM_11
-        }
-    }
 }
 ```
 
-**Note:** For Kotlin projects, you'll also need to add this import at the top of your
-`build.gradle`:
-
-```gradle
-import org.jetbrains.kotlin.gradle.dsl.JvmTarget
-```
-
-## Requirements
-
-- Java 11/Kotlin
-- Min Android API - Android 6.0 Marshmallow (API 23)
-
 ## Demo Installation
 
-1. Clone or download repository
-2. Open the repository in Android Studio
-3. Wait until the end of the Gradle generation (indication in the status bar below)
-4. Add `google-services.json` file to the `../app/` folder (optional, only if you want to have push
-   notifications)
-5. On the toolbar, click **Build → Generate Signed APK**
-6. Select a signature key or create a new one in the "Key store path"
-7. Fill in the password fields and the alias field according to the data in the **"key data"** file
-   and click **"Next"**
-8. Select both items in the "Signature Versions" field.
-9. Click **"Finish"**
+1. Clone or download the repository
+2. Open it in Android Studio and wait for the Gradle sync to finish
+3. Set your `ORGANIZATION` and `APP_ID` in
+   [App.kt](app/src/main/java/com/helpcrunch/demo/application/App.kt). The organization is the
+   subdomain of `your-organization.helpcrunch.com`, and the app ID is the UUID of your Android
+   channel (HelpCrunch settings → Channels → Mobile SDK)
+4. Add your `google-services.json` file to the `app/` folder (optional, only if you want to have
+   push notifications)
+5. Run the `app` configuration on a device or an emulator
 
 ## Firebase Setup (for Push Notifications)
 
 To enable push notifications, you need to:
 
 1. Create a Firebase project at [Firebase Console](https://console.firebase.google.com/)
-2. Add your Android app to the Firebase project
-3. Download the `google-services.json` file
-4. Place it in the `app/` folder of your project
-5. Add Firebase dependencies (already included in the SDK)
-6. Configure your Firebase Cloud Messaging (FCM) server key in HelpCrunch dashboard
+2. Add your Android app to the Firebase project. The package name of the demo is
+   `com.helpcrunch.demo`
+3. Download the `google-services.json` file and place it in the `app/` folder of your project
+4. Apply the `com.google.gms.google-services` Gradle plugin in your app module
+5. Connect Firebase Cloud Messaging to your Android channel in the HelpCrunch dashboard
+6. Ask the user to allow notifications. Android 13 and newer need it:
 
-## Simple flow:
+```kotlin
+HelpCrunch.registerForRemoteNotifications()
+```
+
+The SDK includes `firebase-messaging` and handles its own messages. If your app has its own
+`FirebaseMessagingService`, extend `HCFirebaseMessagingService` instead and call `super`, as
+[MessagingService.kt](app/src/main/java/com/helpcrunch/demo/notifications/MessagingService.kt) does.
+
+## Simple flow
 
 A. Initialize HelpCrunch by calling the following in the `onCreate()` method of your application
 
 ```kotlin
- HelpCrunch.initialize(ORGANISATION, APP_ID, SECRET)
+HelpCrunch.initialize(
+    organization = "your-organization", // the subdomain of your-organization.helpcrunch.com
+    appId = "00000000-0000-0000-0000-000000000000" // the UUID of your Android channel
+)
 ```
 
-also you can set up option or user data
+you can also pass the user and the options
 
 ```kotlin
- val user = HCUser.Builder()
-    .withEmail("test@user.data")
+val user = HCUser.Builder()
+    .withUserId("42")
     .withName("Test User")
+    .withEmail("test@example.com")
     .build()
 
 val options = HCOptions.Builder()
-    .setTheme(/*some HCTheme*/)
+    .setWidgetColor(Color.BLUE) // without it, the color of the widget settings
+    .setChatViewType(HCChatViewType.KB_FIRST) // without it, the setting of your account
     .build()
 
-HelpCrunch.initialize(ORGANIZATION, APP_ID, SECRET, user, options)
+HelpCrunch.initialize(ORGANIZATION, APP_ID, user, options)
 ```
 
-B. If you want to update customer info - just call
+B. Sign the user in, change their data and sign them out
 
 ```kotlin
-HelpCrunch.updateUser(user)
+HelpCrunch.userAuth(user) // the user signs in to your app. The user ID is required
+HelpCrunch.updateUser(user) // changes the fields of the current user
+HelpCrunch.logout() // the user signs out
 ```
 
-user data could be created like this:
+All fields of `updateUser` are optional:
 
 ```kotlin
 val user = HCUser.Builder()
     .withName("username")
-    .withEmail("email")
-    .withPhone("phone")
-    .withUserId("registerUserId")
-    .withCustomData(/*some Map<String, Any>*/)
-    .withCompany("organization")
+    .withEmail("user@example.com")
+    .withPhone("+10000000000")
+    .withCompany("company")
+    .withCustomData(mapOf("plan" to "pro", "seats" to 5))
     .build()
 ```
 
-All fields are optional. Custom data could be created like this:
+C. Open the chat or a Knowledge Base article
 
 ```kotlin
-val customData = hashMapOf<String, Any>()
-customData.put("CUSTOM_TIME", System.currentTimeMillis())
+HelpCrunch.openChat()
+HelpCrunch.openKBArticle(articleId = 123, lang = "en") // the language is optional
 ```
 
-C. Open Chat Screen calling `showChatScreen(Context context)` method:
+D. Send a message as the user. Each call starts a new conversation
 
 ```kotlin
-HelpCrunch.showChatScreen(context)
+HelpCrunch.sendUserMessage("I can't sign in", object : Callback<String?>() {
+    override fun onSuccess(result: String?) {
+        // The message is sent
+    }
+
+    override fun onError(error: HCError) {
+        Log.e("HelpCrunch", error.toString())
+    }
+})
 ```
+
+E. Listen to the events and the state of the SDK
+
+```kotlin
+val eventListener = HelpCrunch.EventListener { event, data ->
+    if (event == HelpCrunch.Event.ON_NEW_UNREAD_CHAT) {
+        updateBadge(data[HelpCrunch.UNREAD_CHATS] as Int)
+    }
+}
+val stateListener = HelpCrunch.StateListener { state -> /* LOADING, READY, ERROR, ... */ }
+
+HelpCrunch.addEventListener(eventListener)
+HelpCrunch.addStateListener(stateListener)
+
+// Keep the references: only the same object is removed
+HelpCrunch.removeEventListener(eventListener)
+HelpCrunch.removeStateListener(stateListener)
+```
+
+## Migration from 3.x
+
+- Initialize the SDK with the organization and the UUID of your Android channel. The numeric app ID
+  and the secret are not used any more.
+- Raise `minSdk` to 24.
+- Call `logout` when the user signs out of your app. `initialize` without a user keeps the session of
+  the previous one.
+- Override `onError(error: HCError)` in your callbacks instead of `onError(message: String)`.
+- Listen to events with `addEventListener` and `addStateListener` instead of `LocalBroadcastManager`.
+- If your app uses libraries that came with SDK 3.x, such as Material Components, Gson, Retrofit or
+  Koin, add them to your app's dependencies.
+- You can remove the JitPack repository if only HelpCrunch needed it.
+
+| 3.x                                       | 4.0                                       |
+|-------------------------------------------|-------------------------------------------|
+| `initialize(organization, appId, secret)` | `initialize(organization, appId: String)` |
+| `showChatScreen`                          | `openChat`                                |
+| `showKbScreen(articleUrl)`                | `openKBArticle(articleId, lang)`          |
+| `sendMessage`                             | `sendUserMessage`                         |
+| `getUnreadChatsCount`                     | `getUnreadChatsNumber`                    |
+| `forceUpdateUser`                         | `userAuth`                                |
+| `HCOptions.Builder.setLocale`             | `HCOptions.Builder.setLocalization`       |
+| `HCTheme` colors                          | `HCOptions.Builder.setWidgetColor`        |
+| `Event.SCREEN_OPENED`, `SCREEN_CLOSED`    | `Event.ON_CHAT_OPEN`, `ON_CHAT_CLOSE`     |
+| `Event.ON_UNREAD_COUNT_CHANGED`           | `Event.ON_NEW_UNREAD_CHAT`                |
+| `State.ERROR_BLOCKED_USER`                | `State.CONTACT_BLOCKED`                   |
+| `RemoteMessage.isHelpCrunchMessage()`     | `isHelpCrunchNotification()`              |
+
+See the [changelog](CHANGELOG.md) for all breaking changes.
 
 ## Troubleshooting
 
-### Duplicate META-INF files error
+### The state is `ERROR`
 
-If you encounter an error about duplicate `META-INF/versions/9/OSGI-INF/MANIFEST.MF` files during
-build, add the following to your app's `build.gradle`:
+`HelpCrunch.getLastError()` tells why. For `InvalidConfiguration` check the organization and the
+UUID of the Android channel. `WidgetDisabled` means that the widget is turned off in HelpCrunch, and
+`ChannelNotFound` that there is no such Android channel. If the reason mentions
+System WebView or `WEB_MESSAGE_LISTENER`, update Android System WebView on the device.
 
-```gradle
-android {
-    //...
-    packaging {
-        resources {
-            excludes += ['META-INF/versions/9/OSGI-INF/MANIFEST.MF']
-        }
-    }
-}
-```
+### No notifications on Android 13 and newer
+
+Call `HelpCrunch.registerForRemoteNotifications()`: Android shows no notifications until the user
+allows them.
 
 ## R8 / Proguard
 

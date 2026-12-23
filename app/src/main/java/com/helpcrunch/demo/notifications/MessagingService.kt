@@ -1,25 +1,28 @@
 package com.helpcrunch.demo.notifications
 
 import android.util.Log
-import com.google.firebase.messaging.FirebaseMessagingService
 import com.google.firebase.messaging.RemoteMessage
-import com.helpcrunch.library.core.HelpCrunch.showNotification
-import com.helpcrunch.library.core.isHelpCrunchMessage
+import com.helpcrunch.library.core.HCFirebaseMessagingService
+import com.helpcrunch.library.core.isHelpCrunchNotification
 
 /**
- * An example of resolving conflicts when using multiple services using the FCM
+ * An example of an app with its own messaging service. Firebase sends every message to one service,
+ * so yours has to extend the HelpCrunch one and call super.
+ *
+ * An app without a messaging service of its own doesn't need this class: the SDK handles its pushes itself.
  */
-class MessagingService : FirebaseMessagingService() {
-    override fun onNewToken(s: String) {
-        super.onNewToken(s)
+class MessagingService : HCFirebaseMessagingService() {
+    override fun onNewToken(token: String) {
+        // Gives the token to HelpCrunch
+        super.onNewToken(token)
     }
 
     override fun onMessageReceived(remoteMessage: RemoteMessage) {
+        // Shows the HelpCrunch notifications
         super.onMessageReceived(remoteMessage)
-        if (remoteMessage.isHelpCrunchMessage()) {
-            showNotification(remoteMessage)
-        } else {
-            //Do something yours
+
+        if (remoteMessage.isHelpCrunchNotification().not()) {
+            // Handle your own messages here
             Log.i("MessagingService", "I can handle a message here")
         }
     }

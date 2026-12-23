@@ -12,13 +12,12 @@
     <string name="name_is_empty">Name is empty</string>
     <string name="all_fields_are_empty">All fields are empty</string>
     <string name="data_saved">User data is saved</string>
-    <string name="something_wrong">Something went wrong. Try later.</string>
     <string name="error_id_is_empty">ID is empty</string>
     <string name="change_user_data">User data</string>
     <string name="change_custom_user_data">Custom data</string>
     <string name="send_message">Send user message</string>
     <string name="send_message_hint">Send user message</string>
     <string name="send_message_button">Send text</string>
-    <string name="force_new_chat">Force new chat</string>
-
+    <string name="message_hint">Type message</string>
+    <string name="message_is_empty">Text is empty</string>
 </resources>

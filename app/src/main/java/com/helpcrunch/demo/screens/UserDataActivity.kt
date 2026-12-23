@@ -10,9 +10,10 @@ import androidx.core.view.WindowInsetsCompat
 import com.helpcrunch.demo.R
 import com.helpcrunch.demo.databinding.ActivityUserDataBinding
 import com.helpcrunch.library.core.Callback
+import com.helpcrunch.library.core.HCError
 import com.helpcrunch.library.core.HelpCrunch
-import com.helpcrunch.library.core.HelpCrunch.forceUpdateUser
 import com.helpcrunch.library.core.HelpCrunch.updateUser
+import com.helpcrunch.library.core.HelpCrunch.userAuth
 import com.helpcrunch.library.core.models.user.HCUser
 
 class UserDataActivity : AppCompatActivity() {
@@ -79,8 +80,8 @@ class UserDataActivity : AppCompatActivity() {
                 saveUserDataButton.isEnabled = true
             }
 
-            override fun onError(message: String) {
-                Toast.makeText(this@UserDataActivity, message, Toast.LENGTH_SHORT).show()
+            override fun onError(error: HCError) {
+                Toast.makeText(this@UserDataActivity, error.toString(), Toast.LENGTH_SHORT).show()
                 logoutButtonIcon.setLoading(false)
                 logoutButton.isEnabled = true
                 saveUserDataButton.isEnabled = true
@@ -115,15 +116,17 @@ class UserDataActivity : AppCompatActivity() {
                 showProgress(false)
             }
 
-            override fun onError(message: String) {
-                Toast.makeText(this@UserDataActivity, message, Toast.LENGTH_SHORT)
+            override fun onError(error: HCError) {
+                Toast.makeText(this@UserDataActivity, error.toString(), Toast.LENGTH_SHORT)
                     .show()
                 showProgress(false)
             }
         }
 
-        if (binding.logoutIfNecessary.isChecked) {
-            forceUpdateUser(registerUser, callback)
+        // userAuth signs in as this user: another user ID is another person with their own chats.
+        // updateUser changes the fields of the current one
+        if (binding.signIn.isChecked) {
+            userAuth(registerUser, callback)
         } else {
             updateUser(registerUser, callback)
         }

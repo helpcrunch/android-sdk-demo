@@ -1,4 +1,79 @@
 # Changelog
+## v4.0.0 (23/12/2026)
+
+The chat is now the HelpCrunch web widget shown in a WebView, so it looks and works as on your site.
+Methods, events and error codes have the names of the web widget's
+[JS API](https://docs.helpcrunch.com/en/developers/methods). For a short list of steps, see
+[Migration from 3.x](README.md#migration-from-3x).
+
+* Added `addEventListener` and `addStateListener`
+* Added `openChatById`, `openKBArticle`, `typeUserMessage`, `updateUserData`,
+  `sendProactiveChatAutoMessage`
+* Added `setLocalization`, `setKnowledgeBaseLocalization`, `setWidgetColor`, `setWidgetLogo`,
+  `setChatViewType`, `setOperatingHours`, `setRtlDirection`, `muteNotificationSound`
+* Added `registerForRemoteNotifications` and `setPushToken`
+* Added `getLastError`: why the state is `ERROR`
+* Added `HCUser.Builder.withSignature` for organizations with user authentication
+* Added the `HelpCrunchChat` composable, to show the chat inside your own Jetpack Compose UI
+* Added the events `ON_CUSTOMER_MESSAGE`, `ON_AGENT_MESSAGE`, `ON_PRE_CHAT_FORM_SUBMIT` and
+  `ON_CONTACT_BLOCKED`
+* Updated [third-party libraries](DEPENDENCY_LIST.md)
+
+### BREAKING CHANGES:
+
+- `initialize` takes the organization and the UUID of your Android channel. The numeric app ID and
+  the secret are not used any more
+- `minSdk` is 24. The device needs an up-to-date Android System WebView (version 100 or newer);
+  otherwise the state is `ERROR`
+- The app needs `compileSdk` 36, Android Gradle Plugin 8.9.1 and, if it is written in Kotlin,
+  Kotlin 2.3 or newer
+- `Callback.onError` gets an `HCError` with a `code` instead of a text. The `ERROR_*` text constants
+  are removed
+- The local broadcasts `HelpCrunch.EVENTS` and `HelpCrunch.STATE` are removed. Use
+  `addEventListener` and `addStateListener`
+- `ON_NEW_UNREAD_CHAT` has the number of unread chats as an `Int`, and the value of
+  `HelpCrunch.UNREAD_CHATS` is now `"unreadChats"`
+- `sendUserMessage` starts a new conversation with each call: there is no `forceNewChat`
+- `initialize` without a user keeps the session of the previous one. Call `logout` to end it
+- `trackEvent` takes a name and a map of data: `trackEvent(name, mapOf("url" to url))`
+- The chat's colors and texts come from the widget settings in HelpCrunch. The themes of the chat,
+  the toolbar, the message area, the alerts and the pre-chat form are removed. Use
+  `HCOptions.Builder.setWidgetColor` for the color. `HCTheme` keeps only the notification icon
+- The pre-chat form is set up in HelpCrunch. `HCPreChatForm` is removed
+- Overriding `hc_*` resources no longer customizes the chat
+- SDK 3.x brought its libraries to your app, such as Material Components, AppCompat, Gson, Retrofit,
+  OkHttp, Room, Coil and Koin. Now it does not. Add the ones you use to your app's dependencies
+- The SDK does not need the JitPack repository any more
+- The SDK's manifest no longer sets `android:allowBackup` and `android:networkSecurityConfig`, and no
+  longer declares the permissions `FOREGROUND_SERVICE`, `ACCESS_DOWNLOAD_MANAGER` and
+  `com.google.android.c2dm.permission.RECEIVE`. If your app relied on them, declare them yourself
+- Removed without a replacement: `getChatUrl`, `koinApp`, `State.HIDDEN`, `Screen`, `FileExtension`,
+  `HCOptions.Builder.setMimeTypes` and `setArticlesLocalizedPreviewEnabled`,
+  `HcMessageReplyReceiver`, `HcNotificationResultReceiver`, and `firedTriggers`, `firstSeen`,
+  `referrer`, `source`, `blocked` and `serverId` of `HCUser`
+- Removed the events `FIRST_MESSAGE`, `CHAT_CREATED`, `MESSAGE_SENDING` and `ON_IMAGE_URL`. Use
+  `ON_CUSTOMER_MESSAGE` or the callback of `sendUserMessage`
+
+Renamed:
+
+| 3.x                                       | 4.0                                                 |
+|-------------------------------------------|-----------------------------------------------------|
+| `showChatScreen`                          | `openChat`                                          |
+| `showKbScreen(articleUrl)`                | `openKBArticle(articleId, lang)`                    |
+| `sendMessage(text, forceNewChat)`         | `sendUserMessage(text)`                             |
+| `getUnreadChatsCount`                     | `getUnreadChatsNumber`                              |
+| `forceUpdateUser`                         | `userAuth`                                          |
+| `isChatsListVisible`                      | `isChatVisible`                                     |
+| `HCOptions.Builder.setLocale`             | `setLocalization`                                   |
+| `HcChatViewType`                          | `HCChatViewType`                                    |
+| `Event.SCREEN_OPENED`, `SCREEN_CLOSED`    | `Event.ON_CHAT_OPEN`, `ON_CHAT_CLOSE`               |
+| `Event.ON_UNREAD_COUNT_CHANGED`           | `Event.ON_NEW_UNREAD_CHAT`                          |
+| `State.ERROR_BLOCKED_USER`                | `State.CONTACT_BLOCKED`                             |
+| `State.ERROR_INITIALIZATION`, `ERROR_UNKNOWN` | `State.ERROR`                                   |
+| `RemoteMessage.isHelpCrunchMessage()`     | `isHelpCrunchNotification()`                        |
+
+---
+
 ## v3.5.1 (23/10/2026)
 
 * Bug fixes and other improvements

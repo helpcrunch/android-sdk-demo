@@ -1,8 +1,8 @@
 <resources xmlns:tools="http://schemas.android.com/tools">
 
     <style name="AppSplash" parent="Theme.SplashScreen">
-        <item name="android:windowSplashScreenBackground">@color/hc_color_white</item>
-        <item name="android:windowSplashScreenAnimatedIcon">@mipmap/ic_launcher</item>
+        <item name="windowSplashScreenBackground">@android:color/white</item>
+        <item name="windowSplashScreenAnimatedIcon">@mipmap/ic_launcher</item>
         <item name="postSplashScreenTheme">@style/AppTheme</item>
     </style>
 
@@ -97,7 +97,7 @@
     </style>
 
     <style name="HcProgressBar.White">
-        <item name="android:indeterminateTint">@color/hc_color_white</item>
+        <item name="android:indeterminateTint">@android:color/white</item>
     </style>
 
 </resources>
