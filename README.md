@@ -6,7 +6,7 @@
 <a href="https://www.apache.org/licenses/LICENSE-2.0.html"><img alt="Apache License" src="http://img.shields.io/badge/license-APACHE2-blue.svg?style=flat" /></a>
 </p>
 
-### Helpcrunch Android SDK Demo
+### HelpCrunch Android SDK Demo
 
 The demo app of the HelpCrunch Android SDK 4.0: live chat, the Knowledge Base and push notifications
 in your app. The chat is the same widget your customers see on your site.
@@ -30,7 +30,7 @@ The changelog is available [here](CHANGELOG.md)
 - [Gradle](#gradle)
 - [Demo Installation](#demo-installation)
 - [Firebase Setup](#firebase-setup-for-push-notifications)
-- [Simple Flow](#simple-flow)
+- [Simple flow](#simple-flow)
 - [Migration from 3.x](#migration-from-3x)
 - [Troubleshooting](#troubleshooting)
 - [R8 / Proguard](#r8--proguard)
@@ -43,9 +43,9 @@ The changelog is available [here](CHANGELOG.md)
 - `compileSdk` 36 or newer
 - Android Gradle Plugin 8.9.1 or newer
 - Kotlin 2.3 or newer, if your app is written in Kotlin
-- `firebase-messaging` 25.0.0 or newer: the SDK brings it. If your app uses an older Firebase BoM,
+- `firebase-messaging` 25.0.0 or newer: the SDK includes it. If your app uses an older Firebase BoM,
   update the BoM to a version that includes it
-- Java 11 bytecode
+- Java 11 or newer as the compile target
 - An up-to-date Android System WebView on the device: the chat is a web widget shown in a WebView
 
 ## Gradle
@@ -208,7 +208,7 @@ E. Listen to the events and the state of the SDK
 ```kotlin
 val eventListener = HelpCrunch.EventListener { event, data ->
     if (event == HelpCrunch.Event.ON_NEW_UNREAD_CHAT) {
-        updateBadge(data[HelpCrunch.UNREAD_CHATS] as Int)
+        updateBadge(data[HelpCrunch.UNREAD_CHATS] as? Int ?: 0)
     }
 }
 val stateListener = HelpCrunch.StateListener { state -> /* LOADING, READY, ERROR, ... */ }
@@ -234,6 +234,8 @@ The full guide: [Migrate to Android SDK 4.0](https://docs.helpcrunch.com/en/chat
   the previous one.
 - Override `onError(error: HCError)` in your callbacks instead of `onError(message: String)`.
 - Listen to events with `addEventListener` and `addStateListener` instead of `LocalBroadcastManager`.
+- Read the unread count of `ON_NEW_UNREAD_CHAT` as an `Int` under `HelpCrunch.UNREAD_CHATS`. In 3.x it
+  was text.
 - If your app uses libraries that came with SDK 3.x, such as Material Components, Gson, Retrofit or
   Koin, add them to your app's dependencies.
 - If you added `HcAudioPlaybackService` to your `AndroidManifest.xml`, remove it. Remove the
@@ -251,7 +253,7 @@ The full guide: [Migrate to Android SDK 4.0](https://docs.helpcrunch.com/en/chat
 | `getUnreadChatsCount`                     | `getUnreadChatsNumber`                    |
 | `forceUpdateUser`                         | `userAuth`                                |
 | `HCOptions.Builder.setLocale`             | `HCOptions.Builder.setLocalization`       |
-| `HCTheme` colors                          | `HCOptions.Builder.setWidgetColor`        |
+| `HCTheme.mainColor`                       | `HCOptions.Builder.setWidgetColor`        |
 | `Event.SCREEN_OPENED`, `SCREEN_CLOSED`    | `Event.ON_CHAT_OPEN`, `ON_CHAT_CLOSE`     |
 | `Event.ON_UNREAD_COUNT_CHANGED`           | `Event.ON_NEW_UNREAD_CHAT`                |
 | `State.ERROR_BLOCKED_USER`                | `State.CONTACT_BLOCKED`                   |
@@ -269,6 +271,9 @@ See the [changelog](CHANGELOG.md) for all breaking changes.
 UUID of the Android channel. `WidgetDisabled` means that the widget is turned off in HelpCrunch, and
 `ChannelNotFound` that there is no such Android channel. If the reason mentions
 System WebView or `WEB_MESSAGE_LISTENER`, update Android System WebView on the device.
+
+`NetworkUnavailable`, `LoadFailed` and `Timeout` mean that the chat could not load. The SDK can retry
+after a temporary problem. If `LoadFailed` stays, update Android System WebView on the device.
 
 ### No notifications on Android 13 and newer
 
