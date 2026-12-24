@@ -3,7 +3,7 @@
 
 The chat is now the HelpCrunch web widget shown in a WebView, so it looks and works as on your site.
 Methods, events and error codes have the names of the web widget's
-[JS API](https://docs.helpcrunch.com/en/developers/methods). For a short list of steps, see
+[JS API](https://docs.helpcrunch.com/en/chat-widget-sdk/web-reference). For a short list of steps, see
 [Migration from 3.x](README.md#migration-from-3x).
 
 * Added `addEventListener` and `addStateListener`
