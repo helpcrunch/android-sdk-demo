@@ -19,7 +19,10 @@ class App : MultiDexApplication() {
         /** The subdomain of your-organization.helpcrunch.com */
         const val ORGANIZATION = ""
 
-        /** The UUID of your Android channel: HelpCrunch settings → Channels → Mobile SDK */
+        /**
+         * The UUID of your Android channel. In HelpCrunch, open
+         * Settings → Channels → Android APPs → your app → Installation
+         */
         const val APP_ID = ""
     }
 }
